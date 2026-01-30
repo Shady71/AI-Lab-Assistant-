@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Lab Assistant</title>
+  <link rel="stylesheet" href="CSS/styles.css" />
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>🧬 AI Lab Assistant</h1>
+      <p>Your intelligent companion for laboratory work</p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+      <button class="nav-btn active" data-page="home" onclick="showPage('home')">Home</button>
+      <button class="nav-btn" data-page="experiments" onclick="showPage('experiments')">Experiments</button>
+      <button class="nav-btn" data-page="sequence-cleaner" onclick="showPage('sequence-cleaner')">Sequence Cleaner</button>
+      <button class="nav-btn" data-page="molecular-weight" onclick="showPage('molecular-weight')">Molecular Weight</button>
+      <button class="nav-btn" data-page="unit-converter" onclick="showPage('unit-converter')">Unit Converter</button>
+      <button class="nav-btn" data-page="ai-chat" onclick="showPage('ai-chat')">AI Chat</button>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home" class="page-section active">
+      <div class="home-grid">
+        <div class="feature-card" onclick="showPage('experiments')">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🧪</div>
+          <h3>Experiments</h3>
+          <p>Track and manage your laboratory experiments with detailed protocols, variables, and results.</p>
+        </div>
+
+        <div class="feature-card" onclick="showPage('sequence-cleaner')">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">🧬</div>
+          <h3>Sequence Cleaner</h3>
+          <p>Clean, validate, and format DNA or RNA sequences with support for FASTA headers.</p>
+        </div>
+
+        <div class="feature-card" onclick="showPage('molecular-weight')">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">⚖️</div>
+          <h3>Molecular Weight</h3>
+          <p>Calculate protein/peptide molecular weight from amino acid sequences.</p>
+        </div>
+
+        <div class="feature-card" onclick="showPage('unit-converter')">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);">🔄</div>
+          <h3>Unit Converter</h3>
+          <p>Convert between common laboratory units for volume, mass, concentration, temperature, and length.</p>
+        </div>
+
+        <div class="feature-card" onclick="showPage('ai-chat')">
+          <div class="feature-icon" style="background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);">🤖</div>
+          <h3>AI Assistant Chat</h3>
+          <p>Ask lab questions, get guidance, and quickly jump to the right tools. (Frontend demo for now.)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experiments Page -->
+    <div id="experiments" class="page-section">
+      <div id="experiments-list-view">
+        <div class="experiments-header">
+          <div class="experiments-title">
+            <div class="experiments-icon">🧪</div>
+            <div>
+              <h1>Experiments</h1>
+              <p style="color: #8b95a8;">Track and manage your laboratory experiments</p>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="showExperimentForm()"><span>+</span> New Experiment</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card" style="border-color: rgba(102, 126, 234, 0.3);">
+            <h2 id="total-count">0</h2><p>Total</p>
+          </div>
+          <div class="stat-card" style="border-color: rgba(59, 130, 246, 0.3);">
+            <h2 id="planned-count" style="color: #3b82f6;">0</h2><p>Planned</p>
+          </div>
+          <div class="stat-card" style="border-color: rgba(251, 191, 36, 0.3);">
+            <h2 id="running-count" style="color: #fbbf24;">0</h2><p>Running</p>
+          </div>
+          <div class="stat-card" style="border-color: rgba(34, 197, 94, 0.3);">
+            <h2 id="completed-count" style="color: #22c55e;">0</h2><p>Completed</p>
+          </div>
+          <div class="stat-card" style="border-color: rgba(239, 68, 68, 0.3);">
+            <h2 id="failed-count" style="color: #ef4444;">0</h2><p>Failed</p>
+          </div>
+        </div>
+
+        <div class="experiments-list">
+          <div class="empty-state">🧪</div>
+          <h2>No experiments found</h2>
+          <p style="color: #8b95a8; margin-top: 10px;">Create your first experiment to get started</p>
+          <button class="btn-primary" onclick="showExperimentForm()" style="margin-top: 20px;">Create your first experiment</button>
+        </div>
+      </div>
+
+      <div id="experiment-form-view" style="display: none;">
+        <div style="margin-bottom: 20px;">
+          <button class="nav-btn" onclick="hideExperimentForm()">← Back to Experiments</button>
+        </div>
+
+        <div class="experiment-form">
+          <div class="form-grid">
+            <div>
+              <div class="form-section">
+                <h3>Basic Information</h3>
+                <div class="form-group">
+                  <label>Title *</label>
+                  <input type="text" class="form-input" placeholder="Experiment title">
+                </div>
+                <div class="form-group">
+                  <label>Date *</label>
+                  <input id="experiment-date" type="date" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label>Status</label>
+                  <select class="form-select">
+                    <option>Planned</option>
+                    <option>Running</option>
+                    <option>Completed</option>
+                    <option>Failed</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Hypothesis</label>
+                  <textarea class="form-textarea" placeholder="What are you testing?"></textarea>
+                </div>
+              </div>
+
+              <div class="form-section" style="margin-top: 20px;">
+                <h3>Protocol Steps</h3>
+                <input type="text" class="form-input" placeholder="Add a protocol step..." style="margin-bottom: 10px;">
+                <button class="btn-add">+ Add Step</button>
+              </div>
+
+              <div class="form-section" style="margin-top: 20px;">
+                <h3>Variables & Conditions</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; margin-bottom: 10px;">
+                  <input type="text" class="form-input" placeholder="Variable name">
+                  <input type="text" class="form-input" placeholder="Value">
+                  <input type="text" class="form-input" placeholder="Unit">
+                  <button class="btn-add">+</button>
+                </div>
+              </div>
+
+              <div class="form-section" style="margin-top: 20px;">
+                <h3>Notes & Results</h3>
+                <div class="form-group">
+                  <label>Notes</label>
+                  <textarea class="form-textarea" placeholder="Observations, issues, etc."></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Results</label>
+                  <textarea class="form-textarea" placeholder="Experiment results and data"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="form-section">
+                <h3>Attachments</h3>
+                <button class="btn-add" style="width: 100%; padding: 40px; justify-content: center;">📤 Upload File</button>
+              </div>
+
+              <div class="form-section" style="margin-top: 20px;">
+                <h3>✨ AI Analysis</h3>
+                <button class="btn-primary" style="width: 100%; justify-content: center;">✨ Generate Analysis</button>
+                <p style="color: #8b95a8; font-size: 0.85rem; margin-top: 10px;">
+                  AI will analyze your experiment data and provide insights
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 30px;">
+            <button class="nav-btn" onclick="hideExperimentForm()">Cancel</button>
+            <button class="btn-primary">💾 Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sequence Cleaner -->
+    <div id="sequence-cleaner" class="page-section tool-container">
+      <div class="tool-header">
+        <div class="tool-icon" style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">🧬</div>
+        <div>
+          <h1>Sequence Cleaner</h1>
+          <p style="color: #8b95a8;">Clean, validate, and format your DNA or RNA sequences</p>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <div class="tool-panel">
+          <h3>Input Sequence</h3>
+          <div class="toggle-group">
+            <button class="toggle-btn active" id="dna-btn" onclick="setSequenceType('DNA')">DNA</button>
+            <button class="toggle-btn" id="rna-btn" onclick="setSequenceType('RNA')">RNA</button>
+          </div>
+          <textarea id="sequence-input" class="sequence-input" placeholder="Paste your DNA sequence here...
+
+Example: ATGCGATCGATCG or with FASTA header"></textarea>
+          <button class="btn-clear" onclick="clearSequence()">🗑️ Clear</button>
+        </div>
+
+        <div class="tool-panel">
+          <h3>✨ Cleaned Sequence</h3>
+          <textarea id="sequence-output" class="sequence-output" placeholder="Cleaned sequence will appear here..." readonly></textarea>
+          <button class="btn-copy" onclick="copySequence(this)">📋 Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Molecular Weight -->
+    <div id="molecular-weight" class="page-section tool-container">
+      <div class="tool-header">
+        <div class="tool-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">⚖️</div>
+        <div>
+          <h1>Molecular Weight Calculator</h1>
+          <p style="color: #8b95a8;">Calculate protein/peptide molecular weight from amino acid sequence</p>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <div class="tool-panel">
+          <h3>Amino Acid Sequence</h3>
+          <textarea id="amino-input" class="sequence-input" placeholder="Enter amino acid sequence using single-letter codes...
+
+Example:
+MVLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHFDLSH"></textarea>
+          <button class="btn-clear" onclick="clearAmino()">🗑️ Clear</button>
+        </div>
+
+        <div class="tool-panel">
+          <h3>Results</h3>
+          <div id="mw-result" style="min-height: 300px; display: flex; align-items: center; justify-content: center; color: #8b95a8;">
+            Enter an amino acid sequence to calculate molecular weight
+          </div>
+        </div>
+      </div>
+
+      <div class="amino-reference">
+        <h3>Amino Acid Reference</h3>
+        <div class="amino-grid">
+          <div class="amino-card"><div class="amino-letter">A</div><div class="amino-weight">89.1</div></div>
+          <div class="amino-card"><div class="amino-letter">R</div><div class="amino-weight">174.2</div></div>
+          <div class="amino-card"><div class="amino-letter">N</div><div class="amino-weight">132.1</div></div>
+          <div class="amino-card"><div class="amino-letter">D</div><div class="amino-weight">133.1</div></div>
+          <div class="amino-card"><div class="amino-letter">C</div><div class="amino-weight">121.2</div></div>
+          <div class="amino-card"><div class="amino-letter">E</div><div class="amino-weight">147.1</div></div>
+          <div class="amino-card"><div class="amino-letter">Q</div><div class="amino-weight">146.2</div></div>
+          <div class="amino-card"><div class="amino-letter">G</div><div class="amino-weight">75.1</div></div>
+          <div class="amino-card"><div class="amino-letter">H</div><div class="amino-weight">155.2</div></div>
+          <div class="amino-card"><div class="amino-letter">I</div><div class="amino-weight">131.2</div></div>
+          <div class="amino-card"><div class="amino-letter">L</div><div class="amino-weight">131.2</div></div>
+          <div class="amino-card"><div class="amino-letter">K</div><div class="amino-weight">146.2</div></div>
+          <div class="amino-card"><div class="amino-letter">M</div><div class="amino-weight">149.2</div></div>
+          <div class="amino-card"><div class="amino-letter">F</div><div class="amino-weight">165.2</div></div>
+          <div class="amino-card"><div class="amino-letter">P</div><div class="amino-weight">115.1</div></div>
+          <div class="amino-card"><div class="amino-letter">S</div><div class="amino-weight">105.1</div></div>
+          <div class="amino-card"><div class="amino-letter">T</div><div class="amino-weight">119.1</div></div>
+          <div class="amino-card"><div class="amino-letter">W</div><div class="amino-weight">204.2</div></div>
+          <div class="amino-card"><div class="amino-letter">Y</div><div class="amino-weight">181.2</div></div>
+          <div class="amino-card"><div class="amino-letter">V</div><div class="amino-weight">117.2</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit Converter -->
+    <div id="unit-converter" class="page-section tool-container">
+      <div class="tool-header">
+        <div class="tool-icon" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);">🔄</div>
+        <div>
+          <h1>Unit Converter</h1>
+          <p style="color: #8b95a8;">Convert between common laboratory units</p>
+        </div>
+      </div>
+
+      <div class="converter-tabs">
+        <button class="tab-btn active" onclick="showConverterTab('volume', this)">Volume</button>
+        <button class="tab-btn" onclick="showConverterTab('mass', this)">Mass</button>
+        <button class="tab-btn" onclick="showConverterTab('concentration', this)">Concentration</button>
+        <button class="tab-btn" onclick="showConverterTab('temperature', this)">Temperature</button>
+        <button class="tab-btn" onclick="showConverterTab('length', this)">Length</button>
+      </div>
+
+      <div class="converter-panel">
+        <div class="conversion-row">
+          <div>
+            <label style="display:block;margin-bottom:8px;color:#8b95a8;">From</label>
+            <div class="conversion-input-group">
+              <input type="number" id="from-value" class="form-input" placeholder="Enter value" oninput="convertUnits()">
+              <select id="from-unit" class="unit-select" onchange="convertUnits()"></select>
+            </div>
+          </div>
+
+          <div class="convert-arrow">→</div>
+
+          <div>
+            <label style="display:block;margin-bottom:8px;color:#8b95a8;">To</label>
+            <div class="conversion-input-group">
+              <input type="text" id="to-value" class="form-input" placeholder="—" readonly>
+              <select id="to-unit" class="unit-select" onchange="convertUnits()"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="units-available">
+          <h3 style="margin-bottom: 15px;">Available units in <span id="current-category">Volume</span></h3>
+          <div id="unit-chips" class="unit-chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Chat Assistant -->
+    <div id="ai-chat" class="page-section tool-container">
+      <div class="tool-header">
+        <div class="tool-icon" style="background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);">🤖</div>
+        <div>
+          <h1>AI Assistant</h1>
+          <p style="color: #8b95a8;">Frontend demo — backend comes later</p>
+        </div>
+      </div>
+
+      <div class="chat-shell">
+        <div class="chat-topbar">
+          <div class="chat-badge">Status: <span class="chat-badge-ok">Mock Mode</span></div>
+          <button class="nav-btn chat-clear-btn" onclick="clearChat()">Clear chat</button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages"></div>
+
+        <div class="chat-suggestions">
+          <button class="chip" onclick="sendQuick('Clean this DNA sequence: >seq1\nATG C!G\nTT-AG')">Clean a sequence</button>
+          <button class="chip" onclick="sendQuick('Calculate molecular weight for: MVLSPADKTNVKAAW')">Molecular weight</button>
+          <button class="chip" onclick="sendQuick('Convert 2.5 mL to µL')">Unit conversion</button>
+          <button class="chip" onclick="sendQuick('Help me plan an experiment template')">Experiment template</button>
+        </div>
+
+        <div class="chat-input-row">
+          <textarea id="chat-input" class="chat-input" placeholder="Ask something... (Shift+Enter for new line)"></textarea>
+          <button id="chat-send" class="btn-primary chat-send">Send</button>
+        </div>
+
+        <div class="chat-footnote">
+          Tip: This chat is frontend-only right now. Later we’ll replace the mock response with a real API call.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/experiments.js"></script>
+  <script src="js/sequenceCleaner.js"></script>
+  <script src="js/molecularWeight.js"></script>
+  <script src="js/unitConverter.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
